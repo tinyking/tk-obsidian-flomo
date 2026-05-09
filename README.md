@@ -1,90 +1,97 @@
-# Obsidian Sample Plugin
+# TK Obsidian Flomo
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+TK Obsidian Flomo is an Obsidian plugin for lightweight memo capture and review. It is inspired by flomo-style workflows: capture quickly, tag naturally, and review thoughts in a clean card timeline.
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+## What it does
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+- Provides a dedicated memo page with a flomo-like layout.
+- Saves memos into Obsidian daily notes instead of custom plugin files.
+- Stores each memo as an unordered list item in the matching daily note.
+- Uses the folder and date format from Obsidian's **Daily notes** core plugin.
+- Shows memo cards in a timeline with search, tag filters, date filters, and a heatmap.
+- Captures selected text from the active note and links it back to the source note.
+- Works locally in your vault without external services.
 
-## First time developing plugins?
+## Memo page
 
-Quick starting guide for new plugin devs:
+Open the memo page from the ribbon button or the command palette.
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+The page includes:
 
-## Releasing new releases
+- Left sidebar stats: note count, tag count, and active days.
+- A clickable heatmap: each square is one date; darker green means more memos on that day.
+- Sidebar filters: all notes, daily review, linked notes, random walk, and tags.
+- Search box for filtering memo content, tags, and source files.
+- Quick input box for saving a new memo.
+- Card timeline grouped by date.
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+## Storage format
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+Memos are appended to the daily note for the current date.
 
-## Adding your plugin to the community plugin list
+Example daily note content:
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+```md
+- 09:30 A quick thought #idea
+- 14:12 Another memo
+  Continued on the next line
 ```
 
-If you have multiple URLs, you can also do:
+If a memo is created from selected text, the source note is added to the list item.
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
+## Required Obsidian setup
+
+Before using this plugin, enable Obsidian's core **Daily notes** plugin:
+
+1. Open **Settings → Core plugins**.
+2. Enable **Daily notes**.
+3. Configure the daily note folder and date format.
+
+TK Obsidian Flomo will use those settings automatically.
+
+## Commands
+
+- **打开 memo 页面**: open the memo page.
+- **快速记录 memo**: open a quick input modal and save a memo.
+- **把选中文字保存为 memo**: save selected text from the active note as a memo.
+- **随机回顾一条 memo**: open a random daily note.
+
+## Settings
+
+Open **Settings → Community plugins → TK Obsidian Flomo**.
+
+Available setting:
+
+- **Open daily note after capture**: open the daily note immediately after saving a memo.
+
+Daily note location and file naming are controlled by Obsidian's **Daily notes** core plugin, not by this plugin.
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
 ```
 
-## API Documentation
+Build the plugin:
 
-See https://docs.obsidian.md
+```bash
+npm run build
+```
+
+Run in watch mode:
+
+```bash
+npm run dev
+```
+
+Run checks:
+
+```bash
+npm run lint
+```
+
+## Privacy
+
+This plugin works locally inside your Obsidian vault. It does not send notes, filenames, tags, or vault content to any external service.

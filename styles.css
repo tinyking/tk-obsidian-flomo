@@ -1,8 +1,576 @@
-/*
+.tk-flomo-modal .tk-flomo-help {
+	color: var(--text-muted);
+	margin-top: -0.5rem;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.tk-flomo-textarea {
+	box-sizing: border-box;
+	min-height: 12rem;
+	resize: vertical;
+	width: 100%;
+}
 
-If your plugin does not need CSS, delete this file.
+.tk-flomo-page {
+	--tk-flomo-bg: #f9fafb;
+	--tk-flomo-panel: #ffffff;
+	--tk-flomo-border: #e5e7eb;
+	--tk-flomo-text: #1f2937;
+	--tk-flomo-muted: #9ca3af;
+	--tk-flomo-soft: #f3f4f6;
+	--tk-flomo-green: #22c55e;
+	--tk-flomo-green-soft: #dcfce7;
+	--tk-flomo-blue: #3b82f6;
+	background: var(--tk-flomo-bg);
+	color: var(--tk-flomo-text);
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	height: 100%;
+	overflow: hidden;
+}
 
-*/
+.theme-dark .tk-flomo-page {
+	--tk-flomo-bg: var(--background-primary);
+	--tk-flomo-panel: var(--background-secondary);
+	--tk-flomo-border: var(--background-modifier-border);
+	--tk-flomo-text: var(--text-normal);
+	--tk-flomo-muted: var(--text-muted);
+	--tk-flomo-soft: var(--background-modifier-border);
+	--tk-flomo-green-soft: rgba(34, 197, 94, 0.16);
+}
+
+.tk-flomo-shell {
+	display: grid;
+	grid-template-columns: 288px minmax(0, 1fr);
+	height: 100%;
+	min-height: 0;
+}
+
+.tk-flomo-sidebar {
+	background: var(--tk-flomo-panel);
+	border-right: 1px solid var(--tk-flomo-border);
+	height: 100%;
+	overflow-y: auto;
+	padding: 24px;
+	position: sticky;
+	top: 0;
+}
+
+.tk-flomo-sidebar::-webkit-scrollbar,
+.tk-flomo-main::-webkit-scrollbar {
+	width: 4px;
+}
+
+.tk-flomo-sidebar::-webkit-scrollbar-thumb,
+.tk-flomo-main::-webkit-scrollbar-thumb {
+	background: var(--tk-flomo-border);
+	border-radius: 10px;
+}
+
+.tk-flomo-brand {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin-bottom: 32px;
+}
+
+.tk-flomo-brand-name {
+	color: var(--tk-flomo-text);
+	font-size: 1.25rem;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.tk-flomo-pro {
+	background: #e5e7eb;
+	border-radius: 4px;
+	color: #4b5563;
+	font-size: 0.625rem;
+	font-weight: 800;
+	padding: 2px 6px;
+}
+
+.tk-flomo-stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	margin-bottom: 32px;
+}
+
+.tk-flomo-stat {
+	min-width: 0;
+}
+
+.tk-flomo-stat-value {
+	color: var(--tk-flomo-text);
+	font-size: 1.5rem;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.tk-flomo-stat-label,
+.tk-flomo-muted-count,
+.tk-flomo-card-meta,
+.tk-flomo-summary,
+.tk-flomo-help {
+	color: var(--tk-flomo-muted);
+}
+
+.tk-flomo-stat-label {
+	font-size: 0.75rem;
+	margin-top: 7px;
+}
+
+.tk-flomo-heatmap {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(7, 12px);
+	gap: 5px;
+	margin-bottom: 8px;
+}
+
+.tk-flomo-heatmap-cell {
+	background: #f3f4f6;
+	border: 0;
+	border-radius: 2px;
+	box-shadow: none;
+	cursor: pointer;
+	height: 12px;
+	min-height: 12px;
+	padding: 0;
+	transition: transform 120ms ease, box-shadow 120ms ease;
+	width: 12px;
+}
+
+.theme-dark .tk-flomo-heatmap-cell {
+	background: var(--background-modifier-border);
+}
+
+.tk-flomo-heatmap-cell.level-1 {
+	background: #dcfce7;
+}
+
+.tk-flomo-heatmap-cell.level-2 {
+	background: #bbf7d0;
+}
+
+.tk-flomo-heatmap-cell.level-3 {
+	background: #86efac;
+}
+
+.tk-flomo-heatmap-cell.level-4 {
+	background: #4ade80;
+}
+
+.tk-flomo-heatmap-cell:hover {
+	box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
+	transform: scale(1.16);
+}
+
+.tk-flomo-heatmap-cell.is-selected {
+	box-shadow: 0 0 0 2px var(--tk-flomo-green);
+}
+
+.tk-flomo-heatmap-months {
+	display: flex;
+	justify-content: space-between;
+	margin: 0 2px 28px;
+}
+
+.tk-flomo-heatmap-months span {
+	color: var(--tk-flomo-muted);
+	font-size: 0.625rem;
+}
+
+.tk-flomo-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 32px;
+}
+
+.tk-flomo-section-title {
+	color: #fb923c;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	margin: 0 10px 8px;
+}
+
+.tk-flomo-filter,
+.tk-flomo-tag-row {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: none;
+	color: #4b5563;
+	cursor: pointer;
+	display: flex;
+	font-size: 0.9rem;
+	font-weight: 500;
+	justify-content: space-between;
+	min-height: 40px;
+	padding: 10px 14px;
+	text-align: left;
+	transition: background-color 120ms ease, color 120ms ease;
+	width: 100%;
+}
+
+.theme-dark .tk-flomo-filter,
+.theme-dark .tk-flomo-tag-row {
+	color: var(--text-muted);
+}
+
+.tk-flomo-filter:hover,
+.tk-flomo-tag-row:hover {
+	background: #f9fafb;
+}
+
+.theme-dark .tk-flomo-filter:hover,
+.theme-dark .tk-flomo-tag-row:hover {
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.tk-flomo-filter.is-active,
+.tk-flomo-tag-row.is-active {
+	background: var(--tk-flomo-green);
+	color: #ffffff;
+	font-weight: 700;
+}
+
+.tk-flomo-filter.is-active .tk-flomo-muted-count,
+.tk-flomo-tag-row.is-active .tk-flomo-muted-count {
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.tk-flomo-filter-label {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	min-width: 0;
+}
+
+.tk-flomo-filter-icon {
+	align-items: center;
+	color: currentColor;
+	display: inline-flex;
+	font-weight: 700;
+	justify-content: center;
+	width: 20px;
+}
+
+.tk-flomo-muted-count {
+	font-size: 0.75rem;
+}
+
+.tk-flomo-tag-list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-bottom: 24px;
+}
+
+.tk-flomo-tag-row {
+	font-size: 0.875rem;
+	min-height: 32px;
+	padding: 7px 12px;
+}
+
+.tk-flomo-tag-row .tk-flomo-filter-icon {
+	color: var(--tk-flomo-muted);
+}
+
+.tk-flomo-tag-row.is-active .tk-flomo-filter-icon {
+	color: white;
+}
+
+.tk-flomo-main {
+	background: var(--tk-flomo-bg);
+	height: 100%;
+	overflow-y: auto;
+	padding: 32px;
+}
+
+.tk-flomo-content {
+	margin: 0 auto;
+	max-width: 896px;
+}
+
+.tk-flomo-header {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 24px;
+}
+
+.tk-flomo-header-left,
+.tk-flomo-search-wrap {
+	align-items: center;
+	display: flex;
+}
+
+.tk-flomo-view-title {
+	color: #4b5563;
+	font-weight: 700;
+}
+
+.theme-dark .tk-flomo-view-title {
+	color: var(--text-normal);
+}
+
+.tk-flomo-view-caret {
+	color: var(--tk-flomo-muted);
+	margin-left: 8px;
+}
+
+.tk-flomo-header-actions {
+	display: none;
+}
+
+.tk-flomo-search-wrap {
+	background: #e5e7eb;
+	border-radius: 999px;
+	gap: 8px;
+	padding: 0 14px;
+	transition: background-color 120ms ease, box-shadow 120ms ease;
+	width: 256px;
+}
+
+.tk-flomo-search-wrap:focus-within {
+	background: var(--tk-flomo-panel);
+	box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+}
+
+.tk-flomo-search-icon {
+	color: var(--tk-flomo-muted);
+	font-size: 0.95rem;
+}
+
+.tk-flomo-search {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	font-size: 0.875rem;
+	min-height: 36px;
+	padding: 0;
+	width: 100%;
+}
+
+.tk-flomo-search:focus {
+	box-shadow: none;
+}
+
+.tk-flomo-composer {
+	background: var(--tk-flomo-panel);
+	border: 1px solid #f3f4f6;
+	border-radius: 16px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+	margin-bottom: 32px;
+	padding: 16px;
+	transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.theme-dark .tk-flomo-composer {
+	border-color: var(--tk-flomo-border);
+}
+
+.tk-flomo-composer.is-focused {
+	border-color: #bbf7d0;
+	box-shadow: 0 0 0 2px rgba(220, 252, 231, 0.9);
+}
+
+.tk-flomo-page-textarea {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	box-sizing: border-box;
+	color: var(--tk-flomo-text);
+	font-size: 1.05rem;
+	line-height: 1.65;
+	min-height: 100px;
+	padding: 0;
+	resize: none;
+	width: 100%;
+}
+
+.tk-flomo-page-textarea:focus {
+	box-shadow: none;
+}
+
+.tk-flomo-composer-footer {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-top: 16px;
+}
+
+.tk-flomo-tools {
+	display: flex;
+	gap: 16px;
+}
+
+.tk-flomo-tool {
+	color: #d1d5db;
+	font-size: 1rem;
+	transition: color 120ms ease;
+}
+
+.tk-flomo-tool:hover {
+	color: #6b7280;
+}
+
+.tk-flomo-send {
+	align-items: center;
+	background: #f3f4f6;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: none;
+	color: #9ca3af;
+	display: inline-flex;
+	font-weight: 900;
+	height: 36px;
+	justify-content: center;
+	min-width: 36px;
+	padding: 0;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tk-flomo-send:hover {
+	background: var(--tk-flomo-green);
+	color: white;
+}
+
+.tk-flomo-summary {
+	font-size: 0.8rem;
+	margin-bottom: 10px;
+	padding: 0 2px;
+}
+
+.tk-flomo-summary-tag {
+	color: var(--tk-flomo-blue);
+	font-weight: 700;
+}
+
+.tk-flomo-timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.tk-flomo-group-label {
+	color: var(--tk-flomo-green);
+	font-size: 0.82rem;
+	font-weight: 800;
+	margin: 8px 2px -4px;
+}
+
+.tk-flomo-card {
+	background: var(--tk-flomo-panel);
+	border: 1px solid #f3f4f6;
+	border-radius: 16px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+	padding: 24px;
+	position: relative;
+	transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.theme-dark .tk-flomo-card {
+	border-color: var(--tk-flomo-border);
+}
+
+.tk-flomo-card:hover {
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+	transform: translateY(-1px);
+}
+
+.tk-flomo-card-meta {
+	align-items: flex-start;
+	display: flex;
+	font-size: 0.75rem;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.tk-flomo-card-meta-left {
+	align-items: center;
+	display: inline-flex;
+	gap: 6px;
+}
+
+.tk-flomo-more {
+	color: #d1d5db;
+	letter-spacing: 1px;
+	opacity: 0;
+	transition: opacity 120ms ease;
+}
+
+.tk-flomo-card:hover .tk-flomo-more {
+	opacity: 1;
+}
+
+.tk-flomo-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+
+.tk-flomo-tag {
+	background: rgba(59, 130, 246, 0.1);
+	border-radius: 4px;
+	color: var(--tk-flomo-blue);
+	font-size: 0.82rem;
+	font-weight: 500;
+	padding: 1px 5px;
+}
+
+.tk-flomo-card-body {
+	color: #374151;
+	font-size: 0.95rem;
+	line-height: 1.75;
+}
+
+.theme-dark .tk-flomo-card-body {
+	color: var(--text-normal);
+}
+
+.tk-flomo-card-body > :first-child {
+	margin-top: 0;
+}
+
+.tk-flomo-card-body > :last-child {
+	margin-bottom: 0;
+}
+
+.tk-flomo-empty {
+	background: var(--tk-flomo-panel);
+	border: 1px dashed var(--tk-flomo-border);
+	border-radius: 16px;
+	color: var(--tk-flomo-muted);
+	padding: 40px;
+	text-align: center;
+}
+
+@media (max-width: 860px) {
+	.tk-flomo-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.tk-flomo-sidebar {
+		display: none;
+	}
+
+	.tk-flomo-main {
+		padding: 20px;
+	}
+
+	.tk-flomo-header {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.tk-flomo-search-wrap {
+		width: 100%;
+	}
+}
